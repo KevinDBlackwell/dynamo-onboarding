@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+../tests/test_outputs.py .F..                                            [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_total_requests ______________________________
+
+    def test_total_requests():
+        """instruction.md: 'how many requests there were.'"""
+        report = _load_report()
+>       assert report.get("total_requests") == EXPECTED_TOTAL_REQUESTS, (
+            f"expected total_requests={EXPECTED_TOTAL_REQUESTS}, "
+            f"got {report.get('total_requests')!r}"
+        )
+E       AssertionError: expected total_requests=6, got 7
+E       assert 7 == 6
+E        +  where 7 = <built-in method get of dict object at 0xffffa4464b00>('total_requests')
+E        +    where <built-in method get of dict object at 0xffffa4464b00> = {'top_path': '/index.html', 'total_requests': 7, 'unique_ips': 3}.get
+
+/tests/test_outputs.py:29: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_saved
+PASSED ../tests/test_outputs.py::test_unique_clients
+PASSED ../tests/test_outputs.py::test_top_path
+FAILED ../tests/test_outputs.py::test_total_requests - AssertionError: expect...
+========================= 1 failed, 3 passed in 0.01s ==========================

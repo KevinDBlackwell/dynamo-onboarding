@@ -1,0 +1,59 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 4,
+            "passed": 3,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784059920.6929626,
+            "stop": 1784059920.7032363
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_saved",
+                "status": "passed",
+                "duration": 0.00039633400000038677,
+                "start": 1784059920.6971323,
+                "stop": 1784059920.697666,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_total_requests",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00039741700000028857,
+                "start": 1784059920.697771,
+                "stop": 1784059920.7021544,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_total_requests():\n        \"\"\"instruction.md: 'how many requests there were.'\"\"\"\n        report = _load_report()\n>       assert report.get(\"total_requests\") == EXPECTED_TOTAL_REQUESTS, (\n            f\"expected total_requests={EXPECTED_TOTAL_REQUESTS}, \"\n            f\"got {report.get('total_requests')!r}\"\n        )\nE       AssertionError: expected total_requests=6, got 7\nE       assert 7 == 6\nE        +  where 7 = <built-in method get of dict object at 0xffffa4464b00>('total_requests')\nE        +    where <built-in method get of dict object at 0xffffa4464b00> = {'top_path': '/index.html', 'total_requests': 7, 'unique_ips': 3}.get\n\n/tests/test_outputs.py:29: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_unique_clients",
+                "status": "passed",
+                "duration": 0.00030850000000004485,
+                "start": 1784059920.702223,
+                "stop": 1784059920.7026172,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_top_path",
+                "status": "passed",
+                "duration": 0.000335124000000242,
+                "start": 1784059920.7026746,
+                "stop": 1784059920.7031138,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}
